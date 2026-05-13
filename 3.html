@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SolidToBazis | Панель управления конвертацией</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+        }
+
+        .drop-zone {
+            border: 2px dashed #cbd5e1;
+            transition: all 0.3s ease;
+        }
+        .drop-zone:hover {
+            border-color: #3b82f6;
+            background-color: #eff6ff;
+        }
+
+        .modal-overlay {
+            background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(4px);
+        }
+
+        .settings-grid input, .settings-grid select {
+            border: 1px solid #e2e8f0;
+            border-radius: 0.5rem;
+            padding: 0.5rem;
+            font-size: 0.875rem;
+            width: 100%;
+        }
+
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .tab-active {
+            color: #3b82f6;
+            border-bottom: 2px solid #3b82f6;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+<!-- Chosen Palette: Clean Enterprise (Slate, Blue, Emerald). -->
+<!-- Application Structure Plan: 
+    1. Navigation: Quick access to services and profile.
+    2. Main App: A "Workspace" view where user uploads files.
+    3. Interactive Settings: A direct translation of the user's provided screenshot into a modern web UI.
+    4. Feedback: Real-time summary of the converted model (panels, holes, etc).
+    5. Footer: Business compliance links.
+-->
+
+    <!-- Header -->
+    <nav class="bg-white border-b border-slate-200 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 h-16 flex justify-between items-center">
+            <div class="flex items-center gap-2">
+                <div class="w-8 h-8 bg-blue-600 rounded flex items-center justify-center text-white font-bold">S</div>
+                <span class="font-bold text-slate-900 tracking-tight">SolidToBazis <span class="text-slate-400 font-normal">v0.43</span></span>
+            </div>
+            <div class="hidden md:flex gap-8 text-sm font-medium text-slate-600">
+                <a href="#" class="hover:text-blue-600">Мои проекты</a>
+                <a href="#" class="hover:text-blue-600">База материалов</a>
+                <a href="#" class="hover:text-blue-600">Инструкции</a>
+            </div>
+            <div class="flex items-center gap-4">
+                <div class="text-right hidden sm:block">
+                    <div class="text-xs text-slate-400 uppercase font-bold tracking-wider">Баланс</div>
+                    <div class="text-sm font-bold">1 240,50 ₽</div>
+                </div>
+                <div class="w-10 h-10 bg-slate-200 rounded-full border-2 border-white shadow-sm overflow-hidden">
+                    <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=iddqd" alt="User">
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- App Workspace -->
+    <main class="flex-grow max-w-7xl w-full mx-auto p-4 md:p-8">
+        
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+            
+            <!-- Left: Task List & Upload -->
+            <div class="lg:col-span-4 space-y-6">
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+                    <div class="p-4 border-b border-slate-100 flex justify-between items-center bg-slate-50/50">
+                        <h2 class="font-bold text-slate-800">Список задач</h2>
+                        <span class="text-[10px] bg-slate-200 px-2 py-1 rounded font-bold">ID: 5542</span>
+                    </div>
+                    <div class="p-2">
+                        <div class="p-3 bg-blue-50 border border-blue-100 rounded-xl flex items-center justify-between">
+                            <div class="flex items-center gap-3">
+                                <div class="w-8 h-8 bg-white rounded flex items-center justify-center shadow-sm">📑</div>
+                                <div>
+                                    <div class="text-sm font-bold text-blue-900">Kitchen_Island_v2</div>
+                                    <div class="text-[10px] text-blue-500 uppercase font-bold">STEP File • 12.4 MB</div>
+                                </div>
+                            </div>
+                            <span class="status-badge bg-emerald-100 text-emerald-700">Завершено</span>
+                        </div>
+                    </div>
+                    <div class="p-4">
+                        <button onclick="document.getElementById('upload-modal').classList.remove('hidden')" class="w-full py-3 border-2 border-dashed border-slate-200 rounded-xl text-slate-400 text-sm font-medium hover:border-blue-400 hover:text-blue-500 transition">
+                            + Добавить задачу
+                        </button>
+                    </div>
+                </div>
+
+                <div class="bg-slate-900 rounded-2xl p-6 text-white shadow-xl">
+                    <h3 class="font-bold mb-4 flex items-center gap-2">
+                        <span>📡</span> Состояние связи
+                    </h3>
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></div>
+                        <span class="text-sm font-medium text-emerald-400">Подключено (75 ms)</span>
+                    </div>
+                    <div class="text-[10px] font-mono text-slate-400 space-y-1">
+                        <p>> канал связи: начало работы...</p>
+                        <p>> соединение с сервером установлено</p>
+                        <p>> авторизация: успешно (iddqd)</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right: Results & Controls -->
+            <div class="lg:col-span-8 space-y-6">
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+                    <div class="flex border-b border-slate-200">
+                        <button class="px-6 py-4 text-sm font-bold tab-active">Сводка по модели</button>
+                        <button class="px-6 py-4 text-sm font-medium text-slate-500 hover:text-blue-600 transition">Структура</button>
+                        <button class="px-6 py-4 text-sm font-medium text-slate-500 hover:text-blue-600 transition">Логи конвертации</button>
+                    </div>
+                    
+                    <div class="p-8">
+                        <div class="flex justify-between items-start mb-8">
+                            <div>
+                                <h1 class="text-2xl font-black text-slate-900">ID = 1 | Кухонный остров (v2)</h1>
+                                <p class="text-slate-500">Тип файла: STEP • Статус: Конвертация завершена</p>
+                            </div>
+                            <button onclick="document.getElementById('settings-modal').classList.remove('hidden')" class="px-4 py-2 bg-slate-100 hover:bg-slate-200 rounded-lg text-slate-700 text-sm font-bold flex items-center gap-2 transition">
+                                ⚙️ Параметры задачи
+                            </button>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                            <div class="space-y-4">
+                                <h3 class="text-xs font-bold text-slate-400 uppercase tracking-widest">Твердотельная модель (Source)</h3>
+                                <div class="bg-slate-50 p-4 rounded-xl border border-slate-100 space-y-2">
+                                    <div class="flex justify-between text-sm"><span>Всего узлов:</span> <span class="font-bold">4</span></div>
+                                    <div class="flex justify-between text-sm"><span>Всего деталей:</span> <span class="font-bold">32</span></div>
+                                    <div class="flex justify-between text-sm text-red-500"><span>Отклонено деталей:</span> <span class="font-bold">0</span></div>
+                                </div>
+                            </div>
+                            <div class="space-y-4">
+                                <h3 class="text-xs font-bold text-slate-400 uppercase tracking-widest">Базис модель (Output)</h3>
+                                <div class="bg-blue-50/50 p-4 rounded-xl border border-blue-100 space-y-2">
+                                    <div class="flex justify-between text-sm"><span>Панелей:</span> <span class="font-bold text-blue-600">32</span></div>
+                                    <div class="flex justify-between text-sm"><span>Сквозных отв.:</span> <span class="font-bold text-blue-600">124</span></div>
+                                    <div class="flex justify-between text-sm"><span>Глухих отв.:</span> <span class="font-bold text-blue-600">256</span></div>
+                                    <div class="flex justify-between text-sm"><span>Пазов/Фрезеровок:</span> <span class="font-bold text-blue-600">12</span></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mt-12 p-6 bg-slate-50 rounded-2xl flex flex-col md:flex-row items-center justify-between gap-6 border border-slate-200">
+                            <div class="flex items-center gap-4">
+                                <div class="text-sm">Стоимость модели: <span class="font-black text-xl">12.50 ₽</span></div>
+                                <div class="text-xs text-slate-400">( Оплачено: 12.50 ₽ )</div>
+                            </div>
+                            <div class="flex gap-3">
+                                <button class="px-6 py-3 bg-white border border-slate-200 rounded-xl text-sm font-bold hover:bg-slate-50 transition">Создать Базис-файл</button>
+                                <button class="px-6 py-3 bg-blue-600 text-white rounded-xl text-sm font-bold shadow-lg shadow-blue-200 hover:bg-blue-700 transition">Скачать .b3d</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Modal: Settings (The interpretation of your screenshot) -->
+    <div id="settings-modal" class="hidden fixed inset-0 z-[100] flex items-center justify-center p-4">
+        <div class="modal-overlay absolute inset-0"></div>
+        <div class="bg-white w-full max-w-4xl rounded-3xl shadow-2xl relative z-10 overflow-hidden flex flex-col max-h-[90vh]">
+            <div class="p-6 border-b border-slate-100 flex justify-between items-center">
+                <h2 class="text-xl font-black">Параметры конвертации задачи</h2>
+                <button onclick="document.getElementById('settings-modal').classList.add('hidden')" class="text-slate-400 hover:text-slate-900 text-2xl">&times;</button>
+            </div>
+            
+            <div class="p-8 overflow-y-auto settings-grid">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+                    <!-- Left Column: Drilling & Geometry -->
+                    <div class="space-y-6">
+                        <div class="flex items-center gap-3">
+                            <input type="checkbox" id="topsolid" class="w-4 h-4 text-blue-600">
+                            <label for="topsolid" class="text-sm font-bold text-slate-700">Доп. поворот (TopSolid)</label>
+                        </div>
+                        
+                        <div class="space-y-4">
+                            <div class="flex items-center gap-4">
+                                <input type="number" value="50" class="w-20">
+                                <span class="text-xs text-slate-500 font-medium">порог диаметра сверления / выреза</span>
+                            </div>
+                            <div class="flex items-center gap-4">
+                                <input type="number" value="1.5" class="w-20">
+                                <span class="text-xs text-slate-500 font-medium">минимальная глубина сверления</span>
+                            </div>
+                            <div class="flex items-center gap-4">
+                                <input type="number" value="150" class="w-20">
+                                <span class="text-xs text-slate-500 font-medium">максимальная глубина сверления</span>
+                            </div>
+                        </div>
+
+                        <div class="pt-4 border-t border-slate-100 space-y-4">
+                            <label class="block">
+                                <span class="text-[10px] font-black uppercase text-slate-400 mb-2 block">Направление текстуры</span>
+                                <select>
+                                    <option>По длине</option>
+                                    <option>По ширине</option>
+                                    <option>Отключить</option>
+                                </select>
+                            </label>
+                            <div class="flex items-center gap-3">
+                                <input type="checkbox" checked class="w-4 h-4 text-blue-600">
+                                <label class="text-sm font-medium text-slate-700">Использовать операцию "Выемка"</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Column: Naming & Properties -->
+                    <div class="space-y-6">
+                        <div class="bg-slate-50 p-6 rounded-2xl border border-slate-100">
+                            <h4 class="text-[10px] font-black uppercase text-slate-400 mb-4 tracking-widest">Автоматическое переименование</h4>
+                            <div class="space-y-3">
+                                <div class="flex items-center justify-between gap-4">
+                                    <span class="text-xs font-bold text-slate-600">Имя узла:</span>
+                                    <input type="text" value="Узел-" class="flex-1">
+                                </div>
+                                <div class="flex items-center justify-between gap-4">
+                                    <span class="text-xs font-bold text-slate-600">Фасад:</span>
+                                    <input type="text" value="Фронт-" class="flex-1">
+                                </div>
+                                <div class="flex items-center justify-between gap-4">
+                                    <span class="text-xs font-bold text-slate-600">Вертикаль:</span>
+                                    <input type="text" value="Стойка-" class="flex-1">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="space-y-3">
+                            <div class="flex items-center gap-3">
+                                <input type="checkbox" checked class="w-4 h-4 text-blue-600">
+                                <label class="text-sm font-bold text-slate-700">Создавать сверления на зенковке</label>
+                            </div>
+                            <div class="flex items-center gap-4 pl-7">
+                                <span class="text-xs text-slate-500">Режим:</span>
+                                <select class="flex-1">
+                                    <option>Глубина</option>
+                                    <option>Диаметр</option>
+                                </select>
+                                <input type="number" value="2" class="w-16">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="p-6 border-t border-slate-100 flex justify-end gap-3 bg-slate-50">
+                <button onclick="document.getElementById('settings-modal').classList.add('hidden')" class="px-6 py-2 text-sm font-bold text-slate-400 hover:text-slate-600 transition">Отмена</button>
+                <button onclick="document.getElementById('settings-modal').classList.add('hidden')" class="px-8 py-2 bg-blue-600 text-white rounded-xl text-sm font-bold shadow-lg shadow-blue-200">Сохранить настройки</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-200 mt-auto py-8">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-6">
+                <div class="flex items-center gap-6 text-sm font-medium text-slate-500">
+                    <a href="#" class="hover:text-blue-600">Услуги</a>
+                    <a href="#" class="hover:text-blue-600">Стоимость</a>
+                    <a href="#" class="hover:text-blue-600">Возврат</a>
+                    <a href="#" class="hover:text-blue-600">Документация</a>
+                </div>
+                <div class="flex items-center gap-4">
+                    <span class="text-xs text-slate-400">© 2024 SolidToBazis Engine. Все права защищены.</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>

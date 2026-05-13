@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Личный кабинет | SolidToBazis SaaS</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+        body { font-family: 'Inter', sans-serif; background-color: #f1f5f9; }
+        .sidebar-link-active { background: #eff6ff; color: #2563eb; border-right: 4px solid #2563eb; }
+        .glass-card { background: rgba(255, 255, 255, 0.9); backdrop-filter: blur(10px); }
+        .custom-scrollbar::-webkit-scrollbar { width: 6px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: #f1f5f9; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+    </style>
+</head>
+<body class="min-h-screen flex">
+
+<!-- Navigation Sidebar -->
+<aside class="w-64 bg-white border-r border-slate-200 flex flex-col hidden lg:flex fixed h-full">
+    <div class="p-6 flex items-center gap-3">
+        <div class="w-8 h-8 bg-blue-600 rounded-lg flex items-center justify-center text-white font-bold">S</div>
+        <span class="font-black text-slate-800 tracking-tight">SolidToBazis</span>
+    </div>
+    
+    <nav class="mt-4 flex-grow">
+        <a href="#" class="sidebar-link-active flex items-center gap-3 px-6 py-4 font-semibold transition">
+            <span>📊</span> Дашборд
+        </a>
+        <a href="#" class="flex items-center gap-3 px-6 py-4 text-slate-500 hover:bg-slate-50 font-medium transition">
+            <span>📂</span> Мои проекты
+        </a>
+        <a href="#" class="flex items-center gap-3 px-6 py-4 text-slate-500 hover:bg-slate-50 font-medium transition">
+            <span>💳</span> Финансы
+        </a>
+        <a href="#" class="flex items-center gap-3 px-6 py-4 text-slate-500 hover:bg-slate-50 font-medium transition">
+            <span>⚙️</span> Настройки конвертации
+        </a>
+    </nav>
+
+    <div class="p-4 border-t border-slate-100">
+        <div class="bg-slate-900 rounded-xl p-4 text-white">
+            <p class="text-[10px] uppercase font-bold text-slate-400 mb-1">Ваш баланс</p>
+            <p class="text-xl font-black">9,14 ₽</p>
+            <button class="mt-3 w-full bg-blue-600 py-2 rounded-lg text-xs font-bold hover:bg-blue-700 transition">Пополнить</button>
+        </div>
+    </div>
+</aside>
+
+<!-- Main Content Area -->
+<main class="flex-grow lg:ml-64 p-4 md:p-8">
+    
+    <!-- Top Bar -->
+    <header class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
+        <div>
+            <h1 class="text-2xl font-black text-slate-900">Добро пожаловать, iddqd!</h1>
+            <p class="text-slate-500 text-sm">Управление вашими конвертациями и счетами</p>
+        </div>
+        <div class="flex items-center gap-4">
+            <button class="px-4 py-2 bg-white border border-slate-200 rounded-xl text-sm font-bold flex items-center gap-2 shadow-sm">
+                <span>💬</span> Поддержка
+            </button>
+            <div class="flex items-center gap-3 pl-4 border-l border-slate-200">
+                <div class="text-right">
+                    <p class="text-sm font-bold">seo.biglion@gmail.com</p>
+                    <p class="text-[10px] text-blue-600 font-bold uppercase">Pro Account</p>
+                </div>
+                <div class="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center text-blue-600 font-bold">ID</div>
+            </div>
+        </div>
+    </header>
+
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        
+        <!-- Left: Account & Settings Form (Based on your "Profile" screenshot) -->
+        <div class="lg:col-span-1 space-y-6">
+            <section class="bg-white rounded-3xl p-6 shadow-sm border border-slate-200">
+                <h3 class="font-bold text-slate-800 mb-6 flex items-center gap-2">
+                    <span>👤</span> Профиль аккаунта
+                </h3>
+                <form class="space-y-4">
+                    <div>
+                        <label class="text-[10px] font-bold text-slate-400 uppercase ml-1">Имя и Фамилия</label>
+                        <input type="text" placeholder="Имя Фамилия" class="w-full mt-1 bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-sm">
+                    </div>
+                    <div>
+                        <label class="text-[10px] font-bold text-slate-400 uppercase ml-1">Отчество</label>
+                        <input type="text" placeholder="Отчество" class="w-full mt-1 bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-sm">
+                    </div>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="text-[10px] font-bold text-slate-400 uppercase ml-1">Возраст</label>
+                            <input type="number" value="0" class="w-full mt-1 bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-sm">
+                        </div>
+                        <div>
+                            <label class="text-[10px] font-bold text-slate-400 uppercase ml-1">Логин</label>
+                            <input type="text" value="iddqd" readonly class="w-full mt-1 bg-slate-200 border border-slate-200 rounded-xl px-4 py-2.5 text-sm text-slate-500">
+                        </div>
+                    </div>
+                    <button class="w-full bg-slate-900 text-white py-3 rounded-xl font-bold text-sm mt-4 hover:bg-slate-800 transition">Сохранить изменения</button>
+                    <button class="w-full border border-slate-200 text-slate-400 py-2 rounded-xl font-bold text-xs hover:text-red-500 transition mt-2">Выйти из аккаунта</button>
+                </form>
+            </section>
+
+            <section class="bg-blue-600 rounded-3xl p-6 text-white shadow-lg shadow-blue-200">
+                <h3 class="font-bold mb-4">Настройки по умолчанию</h3>
+                <p class="text-xs text-blue-100 mb-6">Параметры, которые будут применяться автоматически при каждой загрузке файла через браузер или Bridge Client.</p>
+                <button class="w-full bg-white/20 hover:bg-white/30 py-3 rounded-xl font-bold text-sm transition">Редактировать пресет</button>
+            </section>
+        </div>
+
+        <!-- Right: Activity, Billing & Archives (Based on your "History" screenshot) -->
+        <div class="lg:col-span-2 space-y-6">
+            
+            <!-- Financial History -->
+            <section class="bg-white rounded-3xl shadow-sm border border-slate-200 overflow-hidden">
+                <div class="p-6 border-b border-slate-100 flex justify-between items-center">
+                    <h3 class="font-bold text-slate-800 flex items-center gap-2">
+                        <span>💳</span> История операций и пополнений
+                    </h3>
+                    <button class="text-blue-600 text-xs font-bold hover:underline">Экспорт в PDF</button>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left text-sm">
+                        <thead class="bg-slate-50 text-slate-400 uppercase text-[10px] font-bold tracking-wider">
+                            <tr>
+                                <th class="px-6 py-4">Дата и время</th>
+                                <th class="px-6 py-4">Тип операции</th>
+                                <th class="px-6 py-4">Детали</th>
+                                <th class="px-6 py-4 text-right">Сумма</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-100">
+                            <tr>
+                                <td class="px-6 py-4 text-slate-500">2026.05.10, 12:31:22</td>
+                                <td class="px-6 py-4 font-bold">Списание</td>
+                                <td class="px-6 py-4 text-slate-500 text-xs text-wrap">Конвертация модели. Задача № 1</td>
+                                <td class="px-6 py-4 text-right font-bold text-red-500">- 0,86 ₽</td>
+                            </tr>
+                            <tr>
+                                <td class="px-6 py-4 text-slate-500">2026.05.10, 12:26:57</td>
+                                <td class="px-6 py-4 font-bold">Пополнение</td>
+                                <td class="px-6 py-4 text-slate-500 text-xs">Номер счета: 260</td>
+                                <td class="px-6 py-4 text-right font-bold text-emerald-500">+ 10,00 ₽</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="p-4 bg-slate-50 text-center">
+                    <button class="text-xs font-bold text-slate-400 hover:text-slate-600">Показать всю историю</button>
+                </div>
+            </section>
+
+            <!-- File Archive -->
+            <section class="bg-white rounded-3xl shadow-sm border border-slate-200 overflow-hidden">
+                <div class="p-6 border-b border-slate-100">
+                    <h3 class="font-bold text-slate-800 flex items-center gap-2">
+                        <span>📦</span> Архив готовых проектов
+                    </h3>
+                </div>
+                <div class="p-4 space-y-3 custom-scrollbar max-h-[400px] overflow-y-auto">
+                    <!-- Project Item -->
+                    <div class="flex items-center justify-between p-4 bg-slate-50 rounded-2xl border border-slate-100 hover:border-blue-200 transition group">
+                        <div class="flex items-center gap-4">
+                            <div class="w-10 h-10 bg-white rounded-xl flex items-center justify-center shadow-sm text-lg group-hover:scale-110 transition">📄</div>
+                            <div>
+                                <h4 class="text-sm font-bold text-slate-800">Шкаф_Купе_Заказ_552.b3d</h4>
+                                <p class="text-[10px] text-slate-400 font-medium">Конвертировано: 09.05.2026 • 2.4 MB</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-2">
+                            <button class="p-2 hover:bg-white rounded-lg transition" title="Просмотр параметров">⚙️</button>
+                            <button class="bg-white border border-slate-200 px-4 py-2 rounded-lg text-xs font-bold hover:bg-blue-600 hover:text-white hover:border-blue-600 transition">Скачать повторно</button>
+                        </div>
+                    </div>
+                    <!-- Project Item -->
+                    <div class="flex items-center justify-between p-4 bg-slate-50 rounded-2xl border border-slate-100">
+                        <div class="flex items-center gap-4">
+                            <div class="w-10 h-10 bg-white rounded-xl flex items-center justify-center shadow-sm text-lg">📄</div>
+                            <div>
+                                <h4 class="text-sm font-bold text-slate-800">Тумба_Прикроватная_NEW.b3d</h4>
+                                <p class="text-[10px] text-slate-400 font-medium">Конвертировано: 08.05.2026 • 1.1 MB</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-2">
+                            <button class="bg-white border border-slate-200 px-4 py-2 rounded-lg text-xs font-bold hover:bg-blue-600 hover:text-white transition">Скачать повторно</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="p-6 bg-blue-50 border-t border-blue-100">
+                    <p class="text-[10px] text-blue-600 font-bold uppercase text-center tracking-widest">Файлы хранятся в архиве 30 дней</p>
+                </div>
+            </section>
+
+        </div>
+    </div>
+</main>
+
+<!-- Bottom Nav (Mobile) -->
+<div class="lg:hidden fixed bottom-0 left-0 right-0 bg-white border-t border-slate-200 flex justify-around p-4 shadow-lg z-50">
+    <button class="text-blue-600">📊</button>
+    <button class="text-slate-400">📂</button>
+    <button class="text-slate-400">💳</button>
+    <button class="text-slate-400">⚙️</button>
+</div>
+
+</body>
+</html>

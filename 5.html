@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Инфо-центр | SolidToBazis</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+        body { font-family: 'Inter', sans-serif; background-color: #ffffff; color: #1e293b; }
+        .legal-text h2 { font-weight: 800; font-size: 1.5rem; margin-top: 2.5rem; margin-bottom: 1rem; color: #0f172a; }
+        .legal-text p { margin-bottom: 1rem; line-height: 1.7; color: #475569; }
+        .news-card:hover { transform: translateY(-4px); transition: all 0.3s ease; }
+        .badge-update { background: #dcfce7; color: #166534; }
+        .badge-feature { background: #dbeafe; color: #1e40af; }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Navigation -->
+    <nav class="border-b border-slate-100 py-6">
+        <div class="max-w-5xl mx-auto px-4 flex justify-between items-center">
+            <a href="#" class="flex items-center gap-2">
+                <div class="w-8 h-8 bg-blue-600 rounded flex items-center justify-center text-white font-bold">S</div>
+                <span class="font-bold text-xl tracking-tight text-slate-900">SolidToBazis</span>
+            </a>
+            <div class="flex gap-6 text-sm font-semibold text-slate-500">
+                <button onclick="showPage('news')" id="btn-news" class="text-blue-600">Новости</button>
+                <button onclick="showPage('legal')" id="btn-legal" class="hover:text-blue-600">Оферта и Возврат</button>
+                <a href="#" class="hover:text-blue-600">В кабинет →</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- News Page Section -->
+    <section id="news-page" class="py-16 max-w-5xl mx-auto px-4">
+        <div class="mb-12">
+            <h1 class="text-4xl font-black text-slate-900 mb-4">Журнал обновлений</h1>
+            <p class="text-slate-500 text-lg">Следите за развитием алгоритмов и новыми функциями сервиса.</p>
+        </div>
+
+        <div class="space-y-12">
+            <!-- News Item 1 -->
+            <article class="news-card flex flex-col md:flex-row gap-8 p-8 rounded-3xl bg-slate-50 border border-slate-100">
+                <div class="md:w-1/4">
+                    <time class="text-sm font-bold text-slate-400">10 мая 2026</time>
+                    <div class="mt-2 inline-block px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider badge-update">Версия 0.43</div>
+                </div>
+                <div class="md:w-3/4">
+                    <h2 class="text-2xl font-bold text-slate-900 mb-4">Обновление Bridge Client: Поддержка зенковки</h2>
+                    <p class="text-slate-600 mb-6 leading-relaxed">
+                        В новой версии 0.43 мы реализовали долгожданный алгоритм распознавания фасок. Теперь система автоматически определяет отверстия под конфирмат и создает соответствующие операции в Базисе.
+                    </p>
+                    <ul class="grid grid-cols-1 md:grid-cols-2 gap-3 text-sm text-slate-500">
+                        <li class="flex items-center gap-2"><span>✅</span> Оптимизация передачи STEP-файлов</li>
+                        <li class="flex items-center gap-2"><span>✅</span> Исправлен баг с именами узлов</li>
+                        <li class="flex items-center gap-2"><span>✅</span> Новый режим "Выемка"</li>
+                        <li class="flex items-center gap-2"><span>✅</span> Ускорение обработки на 15%</li>
+                    </ul>
+                </div>
+            </article>
+
+            <!-- News Item 2 -->
+            <article class="news-card flex flex-col md:flex-row gap-8 p-8 rounded-3xl border border-slate-100">
+                <div class="md:w-1/4">
+                    <time class="text-sm font-bold text-slate-400">28 апреля 2026</time>
+                    <div class="mt-2 inline-block px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider badge-feature">Новый сервис</div>
+                </div>
+                <div class="md:w-3/4">
+                    <h2 class="text-2xl font-bold text-slate-900 mb-4">Запуск личного кабинета на сайте</h2>
+                    <p class="text-slate-600 mb-4">
+                        Теперь управлять балансом, просматривать историю конвертаций и настраивать пресеты можно прямо в браузере. Мы добавили облачный архив, где ваши файлы хранятся 30 дней.
+                    </p>
+                    <a href="#" class="text-blue-600 font-bold text-sm hover:underline">Подробнее о кабинете →</a>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <!-- Legal Page Section -->
+    <section id="legal-page" class="py-16 max-w-4xl mx-auto px-4 hidden">
+        <div class="mb-12 border-b border-slate-100 pb-8">
+            <h1 class="text-4xl font-black text-slate-900 mb-4">Юридическая информация</h1>
+            <div class="flex flex-wrap gap-4 mt-6">
+                <a href="#offer" class="px-4 py-2 bg-slate-100 rounded-lg text-xs font-bold hover:bg-slate-200 transition">Публичная оферта</a>
+                <a href="#refund" class="px-4 py-2 bg-slate-100 rounded-lg text-xs font-bold hover:bg-slate-200 transition">Политика возврата</a>
+                <a href="#privacy" class="px-4 py-2 bg-slate-100 rounded-lg text-xs font-bold hover:bg-slate-200 transition">Конфиденциальность</a>
+            </div>
+        </div>
+
+        <div class="legal-text">
+            <div id="offer">
+                <h2>1. Публичная оферта</h2>
+                <p>Настоящий документ является официальным предложением сервиса SolidToBazis (далее — Исполнитель) для физических и юридических лиц (далее — Пользователь) по оказанию услуг автоматизированной конвертации файлов формата STEP в формат .b3d.</p>
+                <p>Акцептом данной оферты является регистрация Пользователя в сервисе и пополнение баланса личного кабинета.</p>
+            </div>
+
+            <div id="refund" class="bg-blue-50 p-8 rounded-3xl mt-12 border border-blue-100">
+                <h2 style="margin-top: 0;">2. Условия возврата денежных средств</h2>
+                <p>Мы ценим качество нашего сервиса и доверие клиентов. Возврат денежных средств возможен в следующих случаях:</p>
+                <ul class="list-disc ml-6 space-y-2 text-slate-600 text-sm mb-4">
+                    <li>Технический сбой со стороны сервера, повлекший невозможность скачивания файла после списания средств.</li>
+                    <li>Некорректная работа алгоритма (ошибка парсинга геометрии), подтвержденная нашей службой технической поддержки.</li>
+                    <li>Ошибочное повторное пополнение баланса (в течение 24 часов с момента транзакции).</li>
+                </ul>
+                <p class="text-sm font-bold text-blue-900">Для оформления возврата напишите нам на support@solidtobazis.ru с указанием ID задачи.</p>
+            </div>
+
+            <div id="services">
+                <h2>3. Услуги и стоимость</h2>
+                <p>Исполнитель предоставляет доступ к вычислительным мощностям для обработки 3D-моделей. Стоимость единичной конвертации рассчитывается исходя из сложности модели (количества деталей и операций) согласно действующим тарифам, указанным в Личном Кабинете.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-slate-50 border-t border-slate-100 py-12 mt-20">
+        <div class="max-w-5xl mx-auto px-4 text-center">
+            <p class="text-slate-400 text-xs font-medium uppercase tracking-widest mb-4">SolidToBazis Engine</p>
+            <div class="flex justify-center gap-8 text-sm text-slate-500 font-semibold">
+                <a href="#" class="hover:text-blue-600">Главная</a>
+                <a href="#" class="hover:text-blue-600">Поддержка</a>
+                <a href="#" class="hover:text-blue-600">Telegram</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function showPage(page) {
+            const newsPage = document.getElementById('news-page');
+            const legalPage = document.getElementById('legal-page');
+            const btnNews = document.getElementById('btn-news');
+            const btnLegal = document.getElementById('btn-legal');
+
+            if (page === 'news') {
+                newsPage.classList.remove('hidden');
+                legalPage.classList.add('hidden');
+                btnNews.classList.add('text-blue-600');
+                btnLegal.classList.remove('text-blue-600');
+            } else {
+                newsPage.classList.add('hidden');
+                legalPage.classList.remove('hidden');
+                btnNews.classList.remove('text-blue-600');
+                btnLegal.classList.add('text-blue-600');
+            }
+            window.scrollTo(0,0);
+        }
+    </script>
+</body>
+</html>

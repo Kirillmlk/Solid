@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Инженерные настройки | SolidToBazis</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Inter:wght@300;400;600;700;800&display=swap');
+        
+        body { font-family: 'Inter', sans-serif; background-color: #f8fafc; }
+        .mono { font-family: 'JetBrains Mono', monospace; }
+        
+        .tree-line { position: relative; }
+        .tree-line::before {
+            content: "";
+            position: absolute;
+            left: -1.25rem;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: #e2e8f0;
+        }
+        .tree-node::after {
+            content: "";
+            position: absolute;
+            left: -1.25rem;
+            top: 1rem;
+            width: 1rem;
+            height: 2px;
+            background: #e2e8f0;
+        }
+        
+        .map-card { transition: all 0.2s ease; border-left: 4px solid transparent; }
+        .map-card:hover { border-left-color: #3b82f6; background: #f1f5f9; }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Header Navigation -->
+    <nav class="bg-slate-900 text-white p-4 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <div class="flex items-center gap-6">
+                <div class="flex items-center gap-2">
+                    <div class="w-8 h-8 bg-blue-600 rounded flex items-center justify-center font-bold">S</div>
+                    <span class="font-bold tracking-tight">ENGINEERING HUB</span>
+                </div>
+                <div class="hidden md:flex gap-4 text-xs font-bold uppercase tracking-widest text-slate-400">
+                    <button onclick="switchTab('params')" id="tab-params" class="text-white border-b-2 border-blue-500 pb-1">Параметры</button>
+                    <button onclick="switchTab('groups')" id="tab-groups" class="hover:text-white pb-1">Фурнитура</button>
+                    <button onclick="switchTab('structure')" id="tab-structure" class="hover:text-white pb-1">Структура</button>
+                </div>
+            </div>
+            <button class="bg-blue-600 px-4 py-2 rounded-lg text-xs font-bold hover:bg-blue-700 transition">Сохранить всё</button>
+        </div>
+    </nav>
+
+    <main class="max-w-7xl mx-auto p-6 md:p-10">
+        
+        <!-- SECTION 1: p4_param (Параметры сопоставления) -->
+        <section id="sec-params" class="space-y-6">
+            <div class="flex justify-between items-end mb-8">
+                <div>
+                    <h1 class="text-3xl font-black text-slate-900 italic">Mapping Parameters</h1>
+                    <p class="text-slate-500">Настройка передачи атрибутов из SolidWorks в Базис-Мебельщик</p>
+                </div>
+                <div class="flex gap-2">
+                    <button class="px-3 py-1 bg-white border rounded text-xs font-bold">+ Добавить атрибут</button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 gap-3">
+                <!-- Parameter Card -->
+                <div class="map-card bg-white p-4 rounded-xl shadow-sm border border-slate-200 flex items-center justify-between">
+                    <div class="flex items-center gap-8 flex-1">
+                        <div class="w-1/3">
+                            <span class="text-[10px] font-bold text-slate-400 uppercase block mb-1">SolidWorks Property</span>
+                            <div class="mono text-sm font-bold text-blue-600">SW-Material-Name</div>
+                        </div>
+                        <div class="text-slate-300">→</div>
+                        <div class="w-1/3">
+                            <span class="text-[10px] font-bold text-slate-400 uppercase block mb-1">Bazis Attribute</span>
+                            <div class="mono text-sm font-bold text-slate-900">Наименование_Материала</div>
+                        </div>
+                    </div>
+                    <div class="flex gap-4 items-center">
+                        <span class="text-[10px] px-2 py-1 bg-emerald-100 text-emerald-700 rounded font-bold">ОБЯЗАТЕЛЬНО</span>
+                        <button class="text-slate-300 hover:text-red-500">🗑️</button>
+                    </div>
+                </div>
+
+                <!-- Parameter Card -->
+                <div class="map-card bg-white p-4 rounded-xl shadow-sm border border-slate-200 flex items-center justify-between">
+                    <div class="flex items-center gap-8 flex-1">
+                        <div class="w-1/3">
+                            <span class="text-[10px] font-bold text-slate-400 uppercase block mb-1">SolidWorks Property</span>
+                            <div class="mono text-sm font-bold text-blue-600">PartNumber</div>
+                        </div>
+                        <div class="text-slate-300">→</div>
+                        <div class="w-1/3">
+                            <span class="text-[10px] font-bold text-slate-400 uppercase block mb-1">Bazis Attribute</span>
+                            <div class="mono text-sm font-bold text-slate-900">Артикул</div>
+                        </div>
+                    </div>
+                    <div class="flex gap-4 items-center">
+                        <span class="text-[10px] px-2 py-1 bg-slate-100 text-slate-500 rounded font-bold">ОПЦИОНАЛЬНО</span>
+                        <button class="text-slate-300 hover:text-red-500">🗑️</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 2: p7_accgroup (Группы фурнитуры) -->
+        <section id="sec-groups" class="space-y-6 hidden">
+            <div class="mb-8">
+                <h1 class="text-3xl font-black text-slate-900">Accessory Groups</h1>
+                <p class="text-slate-500">Автоматическая замена Solid-компонентов на сборки фурнитуры Базиса</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="bg-white rounded-2xl border border-slate-200 p-6">
+                    <h3 class="font-bold mb-4 text-sm text-slate-400 uppercase">Группы в SolidWorks</h3>
+                    <div class="space-y-2">
+                        <div class="p-3 bg-slate-50 border border-slate-100 rounded-lg flex justify-between items-center group">
+                            <span class="font-mono text-sm">Hardware_Hinge_*</span>
+                            <button class="opacity-0 group-hover:opacity-100 text-blue-600 text-xs font-bold">Связать →</button>
+                        </div>
+                        <div class="p-3 bg-blue-50 border border-blue-200 rounded-lg flex justify-between items-center">
+                            <span class="font-mono text-sm text-blue-700">Hardware_Screw_Confirm*</span>
+                            <span class="text-[10px] font-bold text-blue-500 tracking-tighter">СВЯЗАНО</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-2xl border border-slate-200 p-6">
+                    <h3 class="font-bold mb-4 text-sm text-slate-400 uppercase">Файлы в Базисе (.f3d / .фра)</h3>
+                    <div class="space-y-3">
+                        <div class="flex items-center gap-3 p-2 hover:bg-slate-50 rounded-lg">
+                            <div class="w-8 h-8 bg-emerald-100 text-emerald-600 rounded flex items-center justify-center">⚙️</div>
+                            <div class="text-sm">
+                                <p class="font-bold">Петля_Накладная_Blum.f3d</p>
+                                <p class="text-[10px] text-slate-400">Путь: /Фурнитура/Петли/</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-3 p-2 bg-blue-50 rounded-lg">
+                            <div class="w-8 h-8 bg-blue-100 text-blue-600 rounded flex items-center justify-center">🔩</div>
+                            <div class="text-sm">
+                                <p class="font-bold">Конфирмат_7х50.f3d</p>
+                                <p class="text-[10px] text-blue-400">Связано с Hardware_Screw...</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 3: modelstructure (Структура модели) -->
+        <section id="sec-structure" class="space-y-6 hidden">
+            <div class="mb-8">
+                <h1 class="text-3xl font-black text-slate-900 tracking-tighter uppercase">Model Structure Logic</h1>
+                <p class="text-slate-500">Визуализация превращения иерархии SolidWorks в структуру Базиса</p>
+            </div>
+
+            <div class="bg-slate-900 rounded-3xl p-10 text-slate-300 shadow-2xl">
+                <div class="max-w-md mx-auto">
+                    <!-- Root Assembly -->
+                    <div class="relative flex items-center gap-3 mb-6">
+                        <div class="w-4 h-4 bg-blue-500 rounded shadow-[0_0_10px_rgba(59,130,246,0.5)]"></div>
+                        <span class="font-bold text-white uppercase tracking-widest text-sm">Изделие (Root)</span>
+                    </div>
+
+                    <div class="ml-8 space-y-6">
+                        <!-- Assembly Node -->
+                        <div class="tree-line tree-node flex items-center gap-3">
+                            <div class="w-3 h-3 bg-emerald-500 rounded-sm"></div>
+                            <div class="flex flex-col">
+                                <span class="text-sm font-bold text-white italic">Блок: Каркас</span>
+                                <span class="text-[10px] text-slate-500 uppercase">Тип: Сборка SW</span>
+                            </div>
+                        </div>
+
+                        <div class="ml-8 space-y-4">
+                            <!-- Part Node -->
+                            <div class="tree-line tree-node flex items-center gap-3">
+                                <div class="w-2 h-2 bg-slate-400 rounded-full"></div>
+                                <div class="flex items-center gap-2">
+                                    <span class="text-xs">Панель: Стойка левая</span>
+                                    <span class="text-[10px] bg-slate-800 px-2 rounded text-slate-500 tracking-tighter">LDSP 18mm</span>
+                                </div>
+                            </div>
+                            <!-- Part Node -->
+                            <div class="tree-line tree-node flex items-center gap-3">
+                                <div class="w-2 h-2 bg-slate-400 rounded-full"></div>
+                                <div class="flex items-center gap-2">
+                                    <span class="text-xs">Панель: Стойка правая</span>
+                                    <span class="text-[10px] bg-slate-800 px-2 rounded text-slate-500 tracking-tighter">LDSP 18mm</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Assembly Node -->
+                        <div class="tree-line tree-node flex items-center gap-3">
+                            <div class="w-3 h-3 bg-emerald-500 rounded-sm"></div>
+                            <div class="flex flex-col">
+                                <span class="text-sm font-bold text-white italic">Блок: Ящик выдвижной</span>
+                                <span class="text-[10px] text-slate-500 uppercase">Тип: Подвижный состав</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        function switchTab(tab) {
+            const sections = ['params', 'groups', 'structure'];
+            sections.forEach(s => {
+                document.getElementById('sec-' + s).classList.add('hidden');
+                document.getElementById('tab-' + s).classList.remove('text-white', 'border-b-2', 'border-blue-500');
+                document.getElementById('tab-' + s).classList.add('text-slate-400');
+            });
+            
+            document.getElementById('sec-' + tab).classList.remove('hidden');
+            document.getElementById('tab-' + tab).classList.add('text-white', 'border-b-2', 'border-blue-500');
+            document.getElementById('tab-' + tab).classList.remove('text-slate-400');
+        }
+    </script>
+</body>
+</html>

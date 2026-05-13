@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SolidToBazis | Профессиональная конвертация для мебельных производств</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        :root {
+            --brand-blue: #2563eb;
+            --brand-dark: #0f172a;
+        }
+        body {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            background-color: #ffffff;
+            color: var(--brand-dark);
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 900px;
+            margin: auto;
+            height: 350px;
+        }
+        .step-card:hover .step-number {
+            transform: scale(1.1) rotate(5deg);
+            background-color: var(--brand-blue);
+            color: white;
+        }
+        .settings-preview {
+            background: #f8fafc;
+            border-radius: 20px;
+            box-shadow: inset 0 2px 4px 0 rgba(0, 0, 0, 0.05);
+        }
+        .gradient-bg {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+<!-- Chosen Palette: Slate & Deep Blue. Акценты на Emerald для успеха/выгоды. -->
+<!-- Application Structure Plan: 
+    1. Hero: Продажа идеи.
+    2. Ecosystem: Объяснение связки (Веб + Клиент + Скрипт) — ответ на ваш вопрос про ПО.
+    3. Live Preview Settings: Современная интерпретация окна настроек из скриншота.
+    4. Analytics: Доказательная база.
+    5. Pricing/Footer: Доверие и навигация.
+-->
+<!-- Visualization & Content Choices: 
+    - Конвертация окна настроек (скриншот пользователя) в UI-компоненты.
+    - Использование Chart.js для визуализации "До и После".
+    - Использование Tailwind Grid для структуры ПО.
+-->
+<!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+
+    <nav class="fixed w-full z-50 bg-white/80 backdrop-blur-md border-b border-slate-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 bg-blue-600 rounded-xl flex items-center justify-center text-white font-bold shadow-lg shadow-blue-200">S</div>
+                    <span class="font-bold text-xl tracking-tight">SolidTo<span class="text-blue-600">Bazis</span></span>
+                </div>
+                <div class="hidden lg:flex space-x-10 font-medium text-slate-600">
+                    <a href="#ecosystem" class="hover:text-blue-600 transition">Инструменты</a>
+                    <a href="#settings" class="hover:text-blue-600 transition">Параметры</a>
+                    <a href="#pricing" class="hover:text-blue-600 transition">Стоимость</a>
+                    <a href="#services" class="hover:text-blue-600 transition">Услуги</a>
+                </div>
+                <div class="flex items-center gap-4">
+                    <a href="#" class="text-slate-600 font-medium hidden sm:block">Личный кабинет</a>
+                    <button class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-2.5 rounded-full font-semibold transition shadow-md">Попробовать бесплатно</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="pt-32 pb-20 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col lg:flex-row items-center gap-16">
+                <div class="lg:w-1/2 text-center lg:text-left">
+                    <h1 class="text-5xl lg:text-6xl font-black text-slate-900 leading-[1.1] mb-8">
+                        Сквозное проектирование <span class="text-blue-600">без потерь</span>
+                    </h1>
+                    <p class="text-xl text-slate-600 mb-10 leading-relaxed">
+                        Забудьте о ручном перечерчивании. Наша экосистема переносит проекты из SolidWorks в Базис-Мебельщик со всеми отверстиями, кромками и фурнитурой за считанные секунды.
+                    </p>
+                    <div class="flex flex-wrap justify-center lg:justify-start gap-4">
+                        <div class="flex items-center gap-2 px-4 py-2 bg-slate-100 rounded-lg text-slate-700 font-medium">
+                            <span>✓</span> 100% точность присадки
+                        </div>
+                        <div class="flex items-center gap-2 px-4 py-2 bg-slate-100 rounded-lg text-slate-700 font-medium">
+                            <span>✓</span> Поддержка ЧПУ
+                        </div>
+                    </div>
+                </div>
+                <div class="lg:w-1/2 relative">
+                    <div class="relative z-10 bg-white p-4 rounded-3xl shadow-2xl border border-slate-100">
+                        <div class="bg-slate-900 rounded-2xl p-8 text-white">
+                            <div class="flex justify-between items-center mb-8">
+                                <div class="flex gap-2">
+                                    <div class="w-3 h-3 rounded-full bg-red-500"></div>
+                                    <div class="w-3 h-3 rounded-full bg-yellow-500"></div>
+                                    <div class="w-3 h-3 rounded-full bg-green-500"></div>
+                                </div>
+                                <div class="text-xs text-slate-400 font-mono">converter_status: connected</div>
+                            </div>
+                            <div class="space-y-4">
+                                <div class="h-2 bg-slate-800 rounded-full w-3/4"></div>
+                                <div class="h-2 bg-slate-800 rounded-full w-full"></div>
+                                <div class="flex gap-4 mt-8">
+                                    <div class="flex-1 h-24 bg-blue-600/20 rounded-xl border border-blue-500/30 flex flex-col items-center justify-center">
+                                        <span class="text-2xl mb-1">📦</span>
+                                        <span class="text-[10px] uppercase font-bold text-blue-400">SolidWorks</span>
+                                    </div>
+                                    <div class="flex-1 h-24 bg-emerald-600/20 rounded-xl border border-emerald-500/30 flex flex-col items-center justify-center">
+                                        <span class="text-2xl mb-1">📐</span>
+                                        <span class="text-[10px] uppercase font-bold text-emerald-400">Bazis 2024</span>
+                                    </div>
+                                </div>
+                                <div class="pt-6">
+                                    <div class="w-full bg-blue-600 h-10 rounded-lg flex items-center justify-center font-bold">Конвертировать проект</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="absolute -top-10 -right-10 w-64 h-64 bg-blue-100 rounded-full blur-3xl -z-10"></div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Ecosystem Section (Ответ на вопрос про ПО) -->
+    <section id="ecosystem" class="py-24 bg-slate-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-20">
+                <h2 class="text-4xl font-bold text-slate-900 mb-4">Единая экосистема инструментов</h2>
+                <p class="text-slate-600 text-lg max-w-2xl mx-auto">Для максимальной скорости и безопасности мы используем связку из трех компонентов.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-white p-8 rounded-3xl shadow-sm border border-slate-200">
+                    <div class="w-14 h-14 bg-blue-50 text-blue-600 rounded-2xl flex items-center justify-center text-2xl mb-6">🌐</div>
+                    <h3 class="text-xl font-bold mb-4">Облачная панель</h3>
+                    <p class="text-slate-600 mb-6">Личный кабинет для управления лицензиями, хранения истории конвертаций и настройки глобальных правил для материалов.</p>
+                    <span class="text-blue-600 font-semibold">Доступно в браузере →</span>
+                </div>
+                <div class="bg-white p-8 rounded-3xl shadow-xl border-2 border-blue-600 relative overflow-hidden">
+                    <div class="absolute top-0 right-0 bg-blue-600 text-white text-[10px] font-bold px-3 py-1 rounded-bl-lg uppercase">Рекомендуемо</div>
+                    <div class="w-14 h-14 bg-blue-600 text-white rounded-2xl flex items-center justify-center text-2xl mb-6">💻</div>
+                    <h3 class="text-xl font-bold mb-4">Bridge Client</h3>
+                    <p class="text-slate-600 mb-6">Легкая утилита (без установки) для быстрой связи с сервером. Обрабатывает геометрию локально, гарантируя приватность данных.</p>
+                    <span class="text-blue-600 font-semibold">Скачать V 0.43 (exe) →</span>
+                </div>
+                <div class="bg-white p-8 rounded-3xl shadow-sm border border-slate-200">
+                    <div class="w-14 h-14 bg-slate-50 text-slate-600 rounded-2xl flex items-center justify-center text-2xl mb-6">📜</div>
+                    <h3 class="text-xl font-bold mb-4">Базис-Скрипт</h3>
+                    <p class="text-slate-600 mb-6">Дополнительный модуль для автоматического импорта фурнитуры и расстановки позиций уже внутри самого Базиса.</p>
+                    <span class="text-slate-400 font-semibold">Входит в подписку</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Settings Reinterpretation (Интерпретация скриншота пользователя) -->
+    <section id="settings" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col lg:flex-row gap-16 items-center">
+                <div class="lg:w-1/2">
+                    <h2 class="text-4xl font-bold text-slate-900 mb-6">Полный контроль над деталями</h2>
+                    <p class="text-lg text-slate-600 mb-8">
+                        Вам не нужно быть программистом. Мы вынесли все сложные параметры конвертации (те самые, из ClientConverter) в понятный и современный интерфейс.
+                    </p>
+                    <ul class="space-y-4">
+                        <li class="flex items-start gap-3 text-slate-700">
+                            <span class="w-6 h-6 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center flex-shrink-0">✓</span>
+                            <span><strong>Умная присадка:</strong> Настройка порогов диаметра и глубины сверления для исключения брака.</span>
+                        </li>
+                        <li class="flex items-start gap-3 text-slate-700">
+                            <span class="w-6 h-6 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center flex-shrink-0">✓</span>
+                            <span><strong>Авто-имена:</strong> Префиксы для узлов, фасадов и панелей настраиваются в один клик.</span>
+                        </li>
+                        <li class="flex items-start gap-3 text-slate-700">
+                            <span class="w-6 h-6 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center flex-shrink-0">✓</span>
+                            <span><span><strong>Зенковка:</strong> Автоматическое распознавание фасок и отверстий под конфирмат.</span></span>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="lg:w-1/2 w-full">
+                    <div class="settings-preview p-8 border border-slate-200">
+                        <div class="flex items-center justify-between mb-8 border-b border-slate-200 pb-4">
+                            <span class="font-bold text-slate-800">Параметры конвертации (Пресет: Стандарт)</span>
+                            <span class="text-blue-600 text-sm font-bold cursor-pointer">Изменить</span>
+                        </div>
+                        <div class="grid grid-cols-2 gap-6">
+                            <div class="space-y-4">
+                                <label class="block">
+                                    <span class="text-xs font-bold text-slate-400 uppercase">Порог сверления</span>
+                                    <input type="text" value="50 мм" disabled class="mt-1 block w-full bg-white border-slate-200 rounded-md text-sm px-3 py-2">
+                                </label>
+                                <label class="block">
+                                    <span class="text-xs font-bold text-slate-400 uppercase">Мин. глубина</span>
+                                    <input type="text" value="1.5 мм" disabled class="mt-1 block w-full bg-white border-slate-200 rounded-md text-sm px-3 py-2">
+                                </label>
+                            </div>
+                            <div class="space-y-4">
+                                <label class="block">
+                                    <span class="text-xs font-bold text-slate-400 uppercase">Имя фасада</span>
+                                    <input type="text" value="Фронт-" disabled class="mt-1 block w-full bg-white border-slate-200 rounded-md text-sm px-3 py-2">
+                                </label>
+                                <label class="block">
+                                    <span class="text-xs font-bold text-slate-400 uppercase">Текстура</span>
+                                    <div class="mt-1 block w-full bg-blue-50 border-blue-200 text-blue-700 rounded-md text-sm px-3 py-2 font-medium italic text-center">По длине</div>
+                                </label>
+                            </div>
+                        </div>
+                        <div class="mt-8 flex items-center gap-2">
+                            <div class="w-10 h-6 bg-blue-600 rounded-full relative">
+                                <div class="absolute right-1 top-1 w-4 h-4 bg-white rounded-full shadow-sm"></div>
+                            </div>
+                            <span class="text-sm font-medium text-slate-600">Использовать операцию "Выемка"</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Analytics/Efficiency Section -->
+    <section class="py-24 bg-slate-50 border-y border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col lg:flex-row items-center gap-12">
+                <div class="lg:w-2/3">
+                    <div class="bg-white p-8 rounded-3xl shadow-sm border border-slate-200">
+                        <div class="chart-container">
+                            <canvas id="efficiencyChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+                <div class="lg:w-1/3">
+                    <h3 class="text-2xl font-bold mb-4">Цифры не лгут</h3>
+                    <p class="text-slate-600 mb-6 italic">«До внедрения системы конструктор тратил 40 минут на проверку только кромок. Теперь весь проект уходит на производство за 5 минут». — ГК «Мебель-Профи»</p>
+                    <div class="space-y-4">
+                        <div class="p-4 bg-white rounded-xl border border-slate-200 shadow-sm">
+                            <div class="text-3xl font-black text-blue-600">85%</div>
+                            <div class="text-xs font-bold text-slate-400 uppercase">Сокращение рутины</div>
+                        </div>
+                        <div class="p-4 bg-white rounded-xl border border-slate-200 shadow-sm">
+                            <div class="text-3xl font-black text-emerald-500">0</div>
+                            <div class="text-xs font-bold text-slate-400 uppercase">Ошибок человеческого фактора</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services & Pricing -->
+    <section id="pricing" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-20">
+                <h2 class="text-4xl font-bold text-slate-900 mb-4">Прозрачная стоимость</h2>
+                <p class="text-slate-600 text-lg">Выберите формат, который подходит вашему масштабу.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="p-8 rounded-3xl border border-slate-100 hover:border-blue-200 transition bg-slate-50">
+                    <h3 class="text-lg font-bold mb-2">Старт</h3>
+                    <div class="text-4xl font-black mb-6">4 900 ₽ <span class="text-sm font-normal text-slate-400">/мес</span></div>
+                    <ul class="space-y-4 mb-8 text-sm text-slate-600">
+                        <li>• До 50 конвертаций в месяц</li>
+                        <li>• Базовая техподдержка</li>
+                        <li>• Bridge Client включен</li>
+                    </ul>
+                    <button class="w-full py-3 border border-slate-300 rounded-xl font-bold hover:bg-slate-900 hover:text-white transition">Выбрать</button>
+                </div>
+                <div class="p-8 rounded-3xl border-2 border-blue-600 shadow-xl relative bg-white transform lg:-translate-y-4">
+                    <div class="absolute -top-4 left-1/2 -translate-x-1/2 bg-blue-600 text-white text-[10px] font-black px-4 py-1 rounded-full uppercase">Популярно</div>
+                    <h3 class="text-lg font-bold mb-2">Производство</h3>
+                    <div class="text-4xl font-black mb-6 text-blue-600">12 500 ₽ <span class="text-sm font-normal text-slate-400">/мес</span></div>
+                    <ul class="space-y-4 mb-8 text-sm text-slate-700">
+                        <li>• <strong>Безлимитные</strong> конвертации</li>
+                        <li>• Приоритетная поддержка</li>
+                        <li>• Скрипт автоматизации для Базиса</li>
+                        <li>• Персональный менеджер</li>
+                    </ul>
+                    <button class="w-full py-3 bg-blue-600 text-white rounded-xl font-bold hover:bg-blue-700 transition">Попробовать</button>
+                </div>
+                <div id="services" class="p-8 rounded-3xl border border-slate-100 bg-slate-900 text-white">
+                    <h3 class="text-lg font-bold mb-2">Интеграция</h3>
+                    <div class="text-4xl font-black mb-6">Custom</div>
+                    <p class="text-slate-400 text-sm mb-6">Для крупных заводов. Разработка кастомных алгоритмов под ваши ТУ и стандарты материалов.</p>
+                    <ul class="space-y-4 mb-8 text-sm text-slate-400">
+                        <li>• Интеграция с ERP/MES</li>
+                        <li>• Обучение персонала</li>
+                        <li>• Конфигурация под ключ</li>
+                    </ul>
+                    <button class="w-full py-3 bg-white text-slate-900 rounded-xl font-bold hover:bg-slate-200 transition">Запросить КП</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-slate-50 pt-20 pb-10 border-t border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-12 mb-20">
+                <div class="col-span-2">
+                    <div class="flex items-center gap-2 mb-6">
+                        <div class="w-8 h-8 bg-blue-600 rounded-lg flex items-center justify-center text-white font-bold text-sm">S</div>
+                        <span class="font-bold text-lg">SolidToBazis</span>
+                    </div>
+                    <p class="text-slate-500 text-sm max-w-xs mb-6">Мы делаем производство мебели технологичным, избавляя конструкторов от рутины с помощью умных алгоритмов.</p>
+                    <div class="flex gap-4">
+                        <div class="w-8 h-8 bg-slate-200 rounded-full"></div>
+                        <div class="w-8 h-8 bg-slate-200 rounded-full"></div>
+                        <div class="w-8 h-8 bg-slate-200 rounded-full"></div>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="font-bold text-slate-900 mb-6">Продукт</h4>
+                    <ul class="space-y-4 text-sm text-slate-500">
+                        <li><a href="#" class="hover:text-blue-600 transition">Возможности</a></li>
+                        <li><a href="#" class="hover:text-blue-600 transition">Bridge Client</a></li>
+                        <li><a href="#" class="hover:text-blue-600 transition">Базис-Скрипт</a></li>
+                        <li><a href="#" class="hover:text-blue-600 transition">Обновления</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold text-slate-900 mb-6">Бизнес</h4>
+                    <ul class="space-y-4 text-sm text-slate-500">
+                        <li><a href="#" class="hover:text-blue-600 transition">Стоимость</a></li>
+                        <li><a href="#" class="hover:text-blue-600 transition">Услуги внедрения</a></li>
+                        <li><a href="#" class="hover:text-blue-600 transition">Оплата и возврат</a></li>
+                        <li><a href="#" class="hover:text-blue-600 transition">Партнерам</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold text-slate-900 mb-6">Поддержка</h4>
+                    <ul class="space-y-4 text-sm text-slate-500">
+                        <li><a href="#" class="hover:text-blue-600 transition">Документация</a></li>
+                        <li><a href="#" class="hover:text-blue-600 transition">Видео-уроки</a></li>
+                        <li><a href="#" class="hover:text-blue-600 transition">База знаний</a></li>
+                        <li><a href="#" class="hover:text-blue-600 transition">Написать в чат</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="pt-8 border-t border-slate-200 flex flex-col md:flex-row justify-between gap-4 text-xs text-slate-400 font-medium">
+                <p>© 2024 SolidToBazis. Все права защищены.</p>
+                <div class="flex gap-8">
+                    <a href="#" class="hover:text-slate-900 transition">Политика конфиденциальности</a>
+                    <a href="#" class="hover:text-slate-900 transition">Публичная оферта</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const ctx = document.getElementById('efficiencyChart').getContext('2d');
+        new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: ['Янв', 'Фев', 'Мар', 'Апр', 'Май', 'Июн'],
+                datasets: [
+                    {
+                        label: 'Кол-во ошибок в проектах',
+                        data: [45, 38, 20, 5, 2, 0],
+                        borderColor: '#ef4444',
+                        backgroundColor: 'rgba(239, 68, 68, 0.1)',
+                        tension: 0.4,
+                        fill: true
+                    },
+                    {
+                        label: 'Выпущенные изделия (ед.)',
+                        data: [120, 135, 180, 290, 340, 380],
+                        borderColor: '#2563eb',
+                        backgroundColor: 'rgba(37, 99, 235, 0.1)',
+                        tension: 0.4,
+                        fill: true,
+                        yAxisID: 'y1'
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { position: 'bottom' },
+                    title: { display: true, text: 'Влияние SolidToBazis на темпы производства', font: { size: 16 } }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        title: { display: true, text: 'Ошибки / Рекламации' }
+                    },
+                    y1: {
+                        position: 'right',
+                        beginAtZero: true,
+                        grid: { display: false },
+                        title: { display: true, text: 'Объем производства' }
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>

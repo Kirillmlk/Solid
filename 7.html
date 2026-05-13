@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Параметры сопоставления | База знаний SolidToBazis</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+        body { font-family: 'Inter', sans-serif; background-color: #f8fafc; }
+        .active-link { background: #eff6ff; color: #2563eb; border-left: 4px solid #2563eb; font-weight: 700; }
+        .doc-content img { border-radius: 1rem; border: 1px solid #e2e8f0; box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1); margin: 1.5rem 0; max-width: 100%; }
+        .sticky-nav { height: calc(100vh - 120px); }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Header -->
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-50">
+        <div class="max-w-[1400px] mx-auto px-6 h-16 flex justify-between items-center">
+            <div class="flex items-center gap-3">
+                <div class="w-8 h-8 bg-blue-600 rounded flex items-center justify-center text-white font-bold">S</div>
+                <span class="font-black text-slate-800 uppercase tracking-tighter">SolidToBazis <span class="text-blue-600">Docs</span></span>
+            </div>
+            <div class="relative w-64 md:w-96">
+                <input type="text" placeholder="Поиск по параметрам..." class="w-full bg-slate-100 border-none rounded-full px-10 py-2 text-sm focus:ring-2 focus:ring-blue-500 transition">
+                <span class="absolute left-4 top-2.5 opacity-30">🔍</span>
+            </div>
+        </div>
+    </header>
+
+    <div class="max-w-[1400px] mx-auto px-6 py-8 flex flex-col md:flex-row gap-10">
+        
+        <!-- Sidebar Navigation (Old Anchor Links Replacement) -->
+        <aside class="md:w-72 flex-shrink-0">
+            <div class="sticky top-24 sticky-nav overflow-y-auto pr-4 custom-scrollbar">
+                <h3 class="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-4">Навигация по параметрам</h3>
+                <nav class="space-y-1">
+                    <a href="#intro" onclick="setActive(this)" class="active-link flex items-center px-4 py-3 text-sm rounded-lg transition">Введение</a>
+                    <a href="#naim" onclick="setActive(this)" class="flex items-center px-4 py-3 text-sm text-slate-600 hover:bg-slate-50 rounded-lg transition">Наименование</a>
+                    <a href="#mat" onclick="setActive(this)" class="flex items-center px-4 py-3 text-sm text-slate-600 hover:bg-slate-50 rounded-lg transition">Материал (Material)</a>
+                    <a href="#art" onclick="setActive(this)" class="flex items-center px-4 py-3 text-sm text-slate-600 hover:bg-slate-50 rounded-lg transition">Артикул (PartNumber)</a>
+                    <a href="#kray" onclick="setActive(this)" class="flex items-center px-4 py-3 text-sm text-slate-600 hover:bg-slate-50 rounded-lg transition">Облицовка (Кромка)</a>
+                    <a href="#texture" onclick="setActive(this)" class="flex items-center px-4 py-3 text-sm text-slate-600 hover:bg-slate-50 rounded-lg transition">Направление текстуры</a>
+                    <a href="#vymka" onclick="setActive(this)" class="flex items-center px-4 py-3 text-sm text-slate-600 hover:bg-slate-50 rounded-lg transition">Операция "Выемка"</a>
+                </nav>
+                
+                <div class="mt-10 p-4 bg-blue-600 rounded-2xl text-white">
+                    <p class="text-xs font-bold mb-2">Нужна помощь?</p>
+                    <p class="text-[10px] opacity-80 mb-3">Если параметр не распознается, напишите нам в поддержку.</p>
+                    <button class="w-full bg-white text-blue-600 py-2 rounded-lg text-[10px] font-bold">Чат поддержки</button>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Content Area -->
+        <main class="flex-grow max-w-3xl doc-content">
+            
+            <!-- Section: Intro -->
+            <section id="intro" class="mb-20">
+                <h1 class="text-4xl font-black text-slate-900 mb-6">Настройка параметров сопоставления</h1>
+                <p class="text-lg text-slate-600 leading-relaxed mb-8">
+                    Для корректной передачи данных из SolidWorks в Базис-Мебельщик необходимо настроить таблицу соответствия атрибутов. Это позволяет конвертеру понимать, какое свойство модели отвечает за материал, какое за кромку и так далее.
+                </p>
+                <div class="bg-amber-50 border-l-4 border-amber-400 p-6 rounded-r-2xl">
+                    <p class="text-amber-800 text-sm font-medium">
+                        <strong>Важно:</strong> Все изменения параметров на этой странице вступают в силу немедленно для всех новых задач конвертации.
+                    </p>
+                </div>
+            </section>
+
+            <!-- Section: Наименование -->
+            <section id="naim" class="mb-20 scroll-mt-24">
+                <div class="flex items-center gap-4 mb-4">
+                    <span class="flex items-center justify-center w-8 h-8 bg-blue-100 text-blue-600 rounded-lg font-bold text-sm">01</span>
+                    <h2 class="text-2xl font-bold text-slate-900">Параметр "Наименование"</h2>
+                </div>
+                <p class="text-slate-600 mb-6">
+                    Определяет, как будет называться деталь или сборка в дереве Базиса. Вы можете использовать стандартные переменные SolidWorks или пользовательские свойства.
+                </p>
+                <div class="relative group">
+                    <img src="https://solidtobazis.ru/img/p4_01.png" alt="Скриншот настройки наименования" onerror="this.src='https://placehold.co/800x400?text=Скриншот+Наименования'">
+                    <div class="absolute top-4 right-4 bg-white/90 px-3 py-1 rounded text-[10px] font-bold shadow-sm">IMAGE P4_01</div>
+                </div>
+                <div class="bg-white border border-slate-200 rounded-2xl p-6 mt-6">
+                    <h4 class="font-bold text-sm mb-3 flex items-center gap-2"><span>📝</span> Описание логики:</h4>
+                    <p class="text-sm text-slate-500 leading-relaxed italic">
+                        "По умолчанию система берет имя файла. Если вам нужно передавать специфическое название (например, из ERP), укажите имя свойства в поле соответствия."
+                    </p>
+                </div>
+            </section>
+
+            <!-- Section: Материал -->
+            <section id="mat" class="mb-20 scroll-mt-24">
+                <div class="flex items-center gap-4 mb-4">
+                    <span class="flex items-center justify-center w-8 h-8 bg-blue-100 text-blue-600 rounded-lg font-bold text-sm">02</span>
+                    <h2 class="text-2xl font-bold text-slate-900">Параметр "Материал" (Material)</h2>
+                </div>
+                <p class="text-slate-600 mb-6">
+                    Ключевой параметр для автоматического назначения плитного материала. Конвертер ищет совпадение имени материала в вашей базе Базиса.
+                </p>
+                <img src="https://solidtobazis.ru/img/p4_02.png" alt="Скриншот настройки материала" onerror="this.src='https://placehold.co/800x400?text=Скриншот+Материала'">
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-6">
+                    <div class="p-4 bg-emerald-50 rounded-xl border border-emerald-100">
+                        <p class="text-xs font-bold text-emerald-700 uppercase mb-1">Рекомендуется</p>
+                        <p class="text-xs text-emerald-600">Использовать короткие имена без спецсимволов.</p>
+                    </div>
+                    <div class="p-4 bg-red-50 rounded-xl border border-red-100">
+                        <p class="text-xs font-bold text-red-700 uppercase mb-1">Избегать</p>
+                        <p class="text-xs text-red-600">Пробелов в начале и конце строки наименования.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section: Облицовка -->
+            <section id="kray" class="mb-20 scroll-mt-24">
+                <div class="flex items-center gap-4 mb-4">
+                    <span class="flex items-center justify-center w-8 h-8 bg-blue-100 text-blue-600 rounded-lg font-bold text-sm">03</span>
+                    <h2 class="text-2xl font-bold text-slate-900">Облицовка (Кромка)</h2>
+                </div>
+                <p class="text-slate-600 mb-6">
+                    Настройка передачи данных о кромочных материалах. Вы можете задать параметры для каждой стороны детали.
+                </p>
+                <img src="https://solidtobazis.ru/img/p4_05.png" alt="Скриншот настройки кромки" onerror="this.src='https://placehold.co/800x400?text=Скриншот+Кромки'">
+                <div class="bg-slate-900 text-white p-6 rounded-2xl">
+                    <h4 class="text-xs font-bold text-blue-400 uppercase mb-3">Техническое примечание</h4>
+                    <p class="text-sm opacity-80 leading-relaxed">
+                        При использовании кромки 2.0мм не забудьте указать в SolidWorks соответствующий припуск или использовать конфигурации с учетом подторцовки.
+                    </p>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <script>
+        function setActive(el) {
+            // Remove active class from all
+            document.querySelectorAll('nav a').forEach(link => {
+                link.classList.remove('active-link');
+                link.classList.add('text-slate-600');
+            });
+            // Add to clicked
+            el.classList.add('active-link');
+            el.classList.remove('text-slate-600');
+        }
+
+        // Simple Intersection Observer to highlight nav on scroll
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const id = entry.target.getAttribute('id');
+                    const link = document.querySelector(`nav a[href="#${id}"]`);
+                    if (link) setActive(link);
+                }
+            });
+        }, { threshold: 0.5 });
+
+        document.querySelectorAll('section').forEach(section => observer.observe(section));
+    </script>
+
+</body>
+</html>
